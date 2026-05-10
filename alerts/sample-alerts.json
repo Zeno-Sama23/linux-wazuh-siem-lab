@@ -1,0 +1,71 @@
+[
+  {
+    "timestamp": "2026-05-10T23:16:52.128Z",
+    "rule": {
+      "id": "5710",
+      "description": "sshd: Attempt to login using a non-existent user",
+      "level": 5,
+      "groups": ["syslog", "sshd", "authentication_failed"]
+    },
+    "mitre": {
+      "technique": ["T1110.001", "T1021.004"],
+      "tactic": ["Credential Access", "Lateral Movement"]
+    },
+    "agent": {
+      "id": "001",
+      "name": "wazuh-agent-lab",
+      "ip": "192.168.1.83"
+    },
+    "data": {
+      "srcip": "127.0.0.1",
+      "dstuser": "fakeuser",
+      "program_name": "sshd"
+    }
+  },
+  {
+    "timestamp": "2026-05-10T22:55:52.169Z",
+    "rule": {
+      "id": "5402",
+      "description": "Successful sudo to ROOT executed.",
+      "level": 3,
+      "groups": ["syslog", "sudo"]
+    },
+    "mitre": {
+      "technique": ["T1548.003"],
+      "tactic": ["Privilege Escalation", "Defense Evasion"]
+    },
+    "agent": {
+      "id": "001",
+      "name": "wazuh-agent-lab",
+      "ip": "192.168.1.83"
+    },
+    "data": {
+      "dstuser": "root",
+      "srcuser": "vboxuser",
+      "program_name": "sudo",
+      "command": "cat /etc/shadow"
+    }
+  },
+  {
+    "timestamp": "2026-05-10T22:55:52.211Z",
+    "rule": {
+      "id": "5501",
+      "description": "PAM: Login session opened.",
+      "level": 3,
+      "groups": ["syslog", "pam"]
+    },
+    "mitre": {
+      "technique": ["T1078"],
+      "tactic": ["Defense Evasion", "Persistence", "Privilege Escalation", "Initial Access"]
+    },
+    "agent": {
+      "id": "001",
+      "name": "wazuh-agent-lab",
+      "ip": "192.168.1.83"
+    },
+    "data": {
+      "srcuser": "vboxuser",
+      "program_name": "sudo"
+    }
+  }
+]
